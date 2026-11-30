@@ -128,21 +128,28 @@ def snapshot(rows, checked_on):
     }
 
 
-def speaker_snapshot(rows, speaker_rows, checked_on):
+def speaker_snapshot(rows, speaker_rows, checked_on, *, previous_sessions=None):
     directory = speaker_directory(speaker_rows)
     sessions = {}
+    regressions = set()
+    previous_sessions = {} if previous_sessions is None else previous_sessions
     for row in rows:
         if row.get("excludeFromSessionScheduler"):
             continue
         session_id, code = row["sessionId"], row["sessionCode"]
+        previous = {speaker["id"] for speaker in previous_sessions.get(code, {}).get("speakers", [])}
         if "speakerIds" not in row:
             record = {"speakers": [], "unresolvedSpeakers": None}
+            if previous:
+                regressions.add(code)
         else:
             speaker_ids = row["speakerIds"]
             if not isinstance(speaker_ids, list) or any(
                     not isinstance(value, str) or not value for value in speaker_ids):
                 raise ValueError(f"Unexpected speaker IDs for session {session_id}.")
             unique_ids = list(dict.fromkeys(speaker_ids))
+            if previous.intersection(unique_ids).difference(directory):
+                regressions.add(code)
             record = {
                 "speakers": [directory[speaker_id] for speaker_id in unique_ids if speaker_id in directory],
                 "unresolvedSpeakers": sum(speaker_id not in directory for speaker_id in unique_ids),
@@ -150,6 +157,12 @@ def speaker_snapshot(rows, speaker_rows, checked_on):
         if code in sessions and sessions[code] != record:
             raise ValueError(f"Inconsistent speaker metadata for session {session_id}.")
         sessions[code] = record
+    if regressions:
+        examples = ", ".join(sorted(regressions)[:10])
+        raise ValueError(
+            f"Previously resolved speaker associations cannot be verified for "
+            f"{len(regressions)} session(s) ({examples}); review the official feeds before publishing."
+        )
     return {
         "schemaVersion": 1,
         "checkedOn": checked_on,
@@ -182,11 +195,16 @@ def main():
         speaker_rows = json.load(response)
     checked_on = datetime.now(JST).date().isoformat()
     data = snapshot(rows, checked_on)
-    speakers = speaker_snapshot(rows, speaker_rows, checked_on)
+    speaker_output = args.output.parent / "session-speakers.json"
+    try:
+        previous_sessions = json.loads(speaker_output.read_text(encoding="utf-8"))["sessions"]
+    except FileNotFoundError:
+        previous_sessions = None
+    speakers = speaker_snapshot(rows, speaker_rows, checked_on, previous_sessions=previous_sessions)
 
     # Keep one session on each line so reviews show only the records that changed.
     write_snapshot(data, args.output)
-    write_speaker_snapshot(speakers, args.output.parent / "session-speakers.json")
+    write_speaker_snapshot(speakers, speaker_output)
     print(f"{args.output}: {data['counts']}; excluded offerings: {data['excludedOfferings']}")
 
 
