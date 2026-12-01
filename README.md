@@ -57,6 +57,8 @@ Azure Updates の更新は `python tools/import_azure_updates.py` で行いま�
 
 GitHub Agentic Workflows の [`daily-information-update.md`](.github/workflows/daily-information-update.md) は毎日 00:23 UTC（日本時間 09:23）と手動実行で公式情報を確認し、変更があれば PR を作成します。作成した PR の `Ignite guide` が成功し、main の保護条件を満たすと自動的に squash マージします。既存の更新 PR が未処理の場合は重複作成を避けます。確認日だけの変更では PR を作りません。取得失敗や不明な情報は推測で補わず、Actions の実行ログと PR の報告を確認してください。
 
+前処理では、以前確認できたスピーカー ID が公式セッションに残っているのに公式ディレクトリで解決できなくなった場合や、対応するセッションの `speakerIds` フィールドが欠落した場合、セッション・スピーカーのスナップショットを更新せずに再試行します。3 回とも失敗した場合は PR を作成しません。ログに表示されるセッションコードを基に公式情報を確認してください。公式セッションから ID が明示的に削除された場合は通常の変更として扱います。
+
 初回実行前に、管理者は Actions のリポジトリ secrets に次を設定してください。
 
 - `COPILOT_GITHUB_TOKEN`: Copilot を利用できる個人アカウントの fine-grained PAT（アカウント権限 **Copilot Requests: Read**）。

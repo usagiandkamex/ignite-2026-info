@@ -2,7 +2,7 @@ from collections import Counter
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from html.parser import HTMLParser
-from io import StringIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 import sys
@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from build import PUBLIC_URL, build, detail_page, time_range
 import check_recording_notes
+import import_sessions
 from check_recording_notes import caption_url, cue_times
 from import_azure_updates import IGNITE_TAG, snapshot as azure_snapshot
 from import_sessions import snapshot, speaker_snapshot
@@ -99,6 +100,46 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(details["sessions"]["BRK1"], {
             "speakers": [], "unresolvedSpeakers": None,
         })
+
+    def test_import_does_not_replace_snapshots_when_known_speakers_become_unverifiable(self):
+        row = dict(catalog_row("1-alpha"), speakerIds=["known", "other"])
+        known = {"speakerId": "known", "displayName": "Known Example"}
+        other = {"speakerId": "other", "displayName": "Other Example"}
+        missing_ids = dict(row)
+        del missing_ids["speakerIds"]
+        with TemporaryDirectory() as temp:
+            sessions = Path(temp) / "sessions.json"
+            speakers = sessions.with_name("session-speakers.json")
+            import_sessions.write_snapshot(snapshot([row], "2026-11-27"), sessions)
+            import_sessions.write_speaker_snapshot(speaker_snapshot([row], [known, other], "2026-11-27"), speakers)
+            originals = sessions.read_bytes(), speakers.read_bytes()
+            for new_row, directory in (
+                (row, [other]),
+                (row, [known, dict(known, jobTitle="Conflicting title"), other]),
+                (missing_ids, [known, other]),
+            ):
+                with (
+                    self.subTest(row=new_row, directory=directory),
+                    patch.object(sys, "argv", ["import_sessions.py", "--output", str(sessions)]),
+                    patch.object(import_sessions, "urlopen", side_effect=[
+                        BytesIO(json.dumps([new_row]).encode()), BytesIO(json.dumps(directory).encode()),
+                    ]),
+                ):
+                    with self.assertRaisesRegex(ValueError, "Previously resolved.*BRK1"):
+                        import_sessions.main()
+                    self.assertEqual((sessions.read_bytes(), speakers.read_bytes()), originals)
+
+    def test_explicit_speaker_removal_and_new_unresolved_id_are_allowed(self):
+        row = dict(catalog_row("1-alpha"), speakerIds=["old", "kept"])
+        directory = [{"speakerId": value, "displayName": value} for value in ("old", "kept")]
+        previous = speaker_snapshot([row], directory, "2026-11-27")
+        # An explicit catalog change can replace a speaker, even if the new ID has no profile yet.
+        updated = speaker_snapshot(
+            [dict(row, speakerIds=["kept", "new"])], directory[1:], "2026-11-28",
+            previous_sessions=previous["sessions"],
+        )
+        self.assertEqual([speaker["id"] for speaker in updated["sessions"]["BRK1"]["speakers"]], ["kept"])
+        self.assertEqual(updated["sessions"]["BRK1"]["unresolvedSpeakers"], 1)
 
     def test_published_schema_rejects_raw_content_fields(self):
         data = snapshot([catalog_row("1-alpha")], "2026-11-27")
