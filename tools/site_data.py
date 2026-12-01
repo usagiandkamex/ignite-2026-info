@@ -364,7 +364,7 @@ def load_update_editorial(book, azure):
 
 
 def load_recording_sources(catalog):
-    """Load verified player metadata, which may cover only part of the catalog."""
+    """Load verified player metadata, curated separately from the catalog import."""
     data = json.loads(RECORDING_SOURCES.read_text(encoding="utf-8"))
     keys(data, "schemaVersion checkedOn matches", "recording sources")
     require(type(data["schemaVersion"]) is int and data["schemaVersion"] == 1,

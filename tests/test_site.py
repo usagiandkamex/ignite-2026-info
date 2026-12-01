@@ -294,6 +294,24 @@ class RecordingSourceTests(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, f"{code}: invalid public recording source"):
                             load_recording_sources(catalog)
 
+    def test_partial_recording_sources_still_validate_metadata(self):
+        catalog = snapshot([catalog_row("1-public"), catalog_row("2-public")], "2026-11-27")
+        entry = {"offeringId": "1-public", "captionLanguages": ["en"], "chapterSeconds": [0]}
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "recording-sources.json"
+            with patch("site_data.RECORDING_SOURCES", path):
+                for matches, error in [
+                    ([], "expected session map"),
+                    ({"BRK1": {**entry, "captionLanguages": ["en", "en"]}}, "caption languages"),
+                    ({"BRK1": {**entry, "chapterSeconds": [60, 30]}}, "invalid chapter timestamps"),
+                ]:
+                    with self.subTest(matches=matches):
+                        path.write_text(json.dumps({
+                            "schemaVersion": 1, "checkedOn": "2026-11-27", "matches": matches,
+                        }), encoding="utf-8")
+                        with self.assertRaisesRegex(ValueError, error):
+                            load_recording_sources(catalog)
+
 
 class BuildTests(unittest.TestCase):
     def test_jst_shows_a_new_date_after_midnight(self):
