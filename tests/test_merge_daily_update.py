@@ -132,3 +132,18 @@ class MergeDailyUpdateTests(TestCase):
         }), self.assertRaisesRegex(ValueError, "build failed"):
             merge.main()
         self.assertEqual(gh.call_count, 1)
+
+
+class DailyWorkflowTests(TestCase):
+    def test_refreshes_azure_before_the_session_catalog(self):
+        root = Path(__file__).resolve().parents[1]
+        for filename in (
+            ".github/workflows/daily-information-update.md",
+            ".github/workflows/daily-information-update.lock.yml",
+        ):
+            workflow = (root / filename).read_text(encoding="utf-8")
+            self.assertLess(
+                workflow.index("tools/import_azure_updates.py"),
+                workflow.index("tools/import_sessions.py"),
+                filename,
+            )
