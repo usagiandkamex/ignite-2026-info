@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import re
+import sys
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -16,6 +17,11 @@ JST = timezone(timedelta(hours=9), "JST")
 SESSION_ID = re.compile(r"[A-Za-z0-9]+")
 SESSION_CODE = re.compile(r"[A-Z]+[0-9]+[A-Z]*")
 OFFERING_ID = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)?")
+SPEAKER_REGRESSION_EXIT_CODE = 3
+
+
+class SpeakerRegressionError(ValueError):
+    """A previously resolved session speaker could not be verified."""
 
 
 def summarize(sessions):
@@ -159,7 +165,7 @@ def speaker_snapshot(rows, speaker_rows, checked_on, *, previous_sessions=None):
         sessions[code] = record
     if regressions:
         examples = ", ".join(sorted(regressions)[:10])
-        raise ValueError(
+        raise SpeakerRegressionError(
             f"Previously resolved speaker associations cannot be verified for "
             f"{len(regressions)} session(s) ({examples}); review the official feeds before publishing."
         )
@@ -209,4 +215,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SpeakerRegressionError as error:
+        print(error, file=sys.stderr)
+        sys.exit(SPEAKER_REGRESSION_EXIT_CODE)

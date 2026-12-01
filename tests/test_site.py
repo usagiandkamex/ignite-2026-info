@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
+import runpy
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -121,12 +122,15 @@ class SnapshotTests(unittest.TestCase):
                 with (
                     self.subTest(row=new_row, directory=directory),
                     patch.object(sys, "argv", ["import_sessions.py", "--output", str(sessions)]),
-                    patch.object(import_sessions, "urlopen", side_effect=[
+                    patch("urllib.request.urlopen", side_effect=[
                         BytesIO(json.dumps([new_row]).encode()), BytesIO(json.dumps(directory).encode()),
                     ]),
+                    redirect_stderr(StringIO()) as errors,
                 ):
-                    with self.assertRaisesRegex(ValueError, "Previously resolved.*BRK1"):
-                        import_sessions.main()
+                    with self.assertRaises(SystemExit) as failure:
+                        runpy.run_module("import_sessions", run_name="__main__")
+                    self.assertEqual(failure.exception.code, 3)
+                    self.assertRegex(errors.getvalue(), "Previously resolved.*BRK1")
                     self.assertEqual((sessions.read_bytes(), speakers.read_bytes()), originals)
 
     def test_explicit_speaker_removal_and_new_unresolved_id_are_allowed(self):
