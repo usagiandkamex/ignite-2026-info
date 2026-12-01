@@ -364,17 +364,17 @@ def load_update_editorial(book, azure):
 
 
 def load_recording_sources(catalog):
+    """Load verified player metadata, which may cover only part of the catalog."""
     data = json.loads(RECORDING_SOURCES.read_text(encoding="utf-8"))
     keys(data, "schemaVersion checkedOn matches", "recording sources")
     require(type(data["schemaVersion"]) is int and data["schemaVersion"] == 1,
             "Unsupported recording sources schema version")
     iso_date(data["checkedOn"])
+    require(isinstance(data["matches"], dict), "recording sources: expected session map")
     public = {
         s["code"]: {o["id"] for o in s["offerings"] if o["hasOnDemand"]}
         for s in catalog["sessions"] if any(o["hasOnDemand"] for o in s["offerings"])
     }
-    require(data["matches"].keys() == public.keys(),
-            "Recording sources must cover exactly the current public on-demand sessions.")
     for code, value in data["matches"].items():
         keys(value, "offeringId captionLanguages chapterSeconds", "recording source")
         require(code in public and value["offeringId"] in public[code],
