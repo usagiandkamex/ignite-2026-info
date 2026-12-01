@@ -34,20 +34,25 @@ tools:
 
 pre-agent-steps:
   - name: Refresh official feeds
+    id: refresh-feeds
     run: |
       for importer in tools/import_sessions.py tools/import_azure_updates.py; do
-        success=false
         for attempt in 1 2 3; do
           if python "$importer"; then
-            success=true
             break
+          else
+            status=$?
           fi
-          echo "Import failed: $importer (attempt $attempt/3)"
-          sleep 10
+          echo "Import failed: $importer (attempt $attempt/3, exit $status)"
+          if [ "$attempt" -lt 3 ]; then
+            sleep 10
+          elif [ "$importer" = tools/import_sessions.py ] && [ "$status" -eq 3 ]; then
+            echo "catalog-held=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Could not re-verify previously resolved Ignite speakers; keeping both committed catalog snapshots."
+          else
+            exit "$status"
+          fi
         done
-        if [ "$success" != true ]; then
-          exit 1
-        fi
       done
 
 post-steps:
@@ -62,6 +67,7 @@ post-steps:
   - name: Validate updated data and build the site
     working-directory: .trusted-validation
     env:
+      CATALOG_HELD: ${{ steps.refresh-feeds.outputs.catalog-held }}
       SOURCE_WORKSPACE: ${{ github.workspace }}
       GITHUB_TOKEN: ""
       GH_TOKEN: ""
@@ -73,6 +79,10 @@ post-steps:
       GH_AW_OTLP_ENDPOINTS: ""
     run: |
       set -euo pipefail
+      if [ "$CATALOG_HELD" = true ] && ! git -C "$SOURCE_WORKSPACE" diff --quiet "$GITHUB_SHA" -- data/sessions.json data/session-speakers.json; then
+        echo "::error::Catalog snapshots must remain unchanged when previously resolved speakers cannot be re-verified."
+        exit 1
+      fi
       git -C "$SOURCE_WORKSPACE" diff --quiet "$GITHUB_SHA" -- tools tests
       test -z "$(git -C "$SOURCE_WORKSPACE" ls-files --others --exclude-standard -- tools tests)"
       python - <<'PY'
@@ -160,7 +170,10 @@ safe-outputs:
    `data/azure-updates.json` を `GITHUB_SHA` の状態に戻し、重複 PR を作らずに終了してください。
 2. 前処理で更新したセッション・スピーカーと Azure の公式フィードの差分を確認してください。
    フィードの取得と既存スピーカー情報との整合性チェックは前処理が担当します。
-   前処理が失敗した場合はエージェントを実行しません。前処理と同じフィードを再取得する必要はありません。
+   既存スピーカーの関連付けを再確認できず前処理がカタログを保持した場合は、
+   `data/sessions.json` と `data/session-speakers.json` を変更せず、他の情報の確認を続けてください。
+   それ以外の前処理の失敗時はエージェントを実行しません。
+   前処理と同じフィードを再取得する必要はありません。
 3. 既存データの公式出典を確認し、イベント、Book of News、Azure 更新、
    セッション・録画の情報に実質的な変更があれば、根拠を付けてデータを更新してください。
    新規 Azure 更新には確認済みの日本語概要を追加してください。確認できない情報は推測せず、
