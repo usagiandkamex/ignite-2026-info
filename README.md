@@ -29,7 +29,7 @@ Pages の `/ignite-2026-info/llms.txt` が入口です。次の JSON は同じ�
 - `stages` は `ga`（一般提供）、`preview`、`frontier`（Frontier 対象）、`rollout`（順次展開）、`planned`、`announced`。複数の値がある場合は、要約でどの機能がどの状態か区別します。発表時点の情報であり、日本での提供を保証するものではありません。`notes` は地域などの追加情報で、`announcementId`、確認日、個別の出典を持ちます。
 - 個別 JSON の `youtubeUrl` は照合済みの公式動画だけを指します。`relatedUpdates` の `bon-` は Book of News、`az-` は Azure Updates の ID です。録画内で触れた発表と、同じ製品についての参考情報を `context` で区別します。
 - `technicalArticles` は関連発表を補足する公式記事で、記事自体が録画で紹介されたことは示しません。`relatedUpdateIds` で記事と関連発表をたどれます。
-- `recordingSource` は、公式プレーヤーを照合した開催枠の URL、字幕の言語、チャプター開始時刻です。字幕のファイル URL や本文は配布しません。収録対象外のセッションでは `null` です。
+- `recordingSource` は、公式プレーヤーを照合した開催枠の URL、字幕の言語、チャプター開始時刻です。カタログに録画案内があっても、プレーヤーをまだ照合していないセッションでは `null` です。字幕のファイル URL や本文は配布しません。
 - 公開版 Azure Updates の `summaryJa` は日本語概要です。`statusComparison` はフィードの `feedStage` と原題の `headlineStage` を分けます。原題が非公開・限定プレビューなら `restrictedPreview: true`。限定プレビューに対するフィードの「開発中」は矛盾とみなさず、一般提供とプレビューなどの矛盾は `conflict: true` とし、専用の区分に表示します。
 
 ## ビルドと手動更新
@@ -58,6 +58,8 @@ Azure Updates の更新は `python tools/import_azure_updates.py` で行いま�
 GitHub Agentic Workflows の [`daily-information-update.md`](.github/workflows/daily-information-update.md) は毎日 00:23 UTC（日本時間 09:23）と手動実行で公式情報を確認し、変更があれば PR を作成します。作成した PR の `Ignite guide` が成功し、main の保護条件を満たすと自動的に squash マージします。既存の更新 PR が未処理の場合は重複作成を避けます。確認日だけの変更では PR を作りません。取得失敗や不明な情報は推測で補わず、Actions の実行ログと PR の報告を確認してください。
 
 前処理では、以前確認できたスピーカー ID が公式セッションに残っているのに公式ディレクトリで解決できなくなった場合や、対応するセッションの `speakerIds` フィールドが欠落した場合、セッション・スピーカーのスナップショットを更新せずに再試行します。3 回とも失敗した場合は PR を作成しません。ログに表示されるセッションコードを基に公式情報を確認してください。公式セッションから ID が明示的に削除された場合は通常の変更として扱います。
+
+カタログに新しい録画案内が増えても、プレーヤー情報を推測で追加せず、カタログを更新できます。登録済みの録画ソースが現行カタログの公開オンデマンド枠と一致しない場合は検証で停止するため、再実行の前に公式カタログと照合してください。
 
 初回実行前に、管理者は Actions のリポジトリ secrets に次を設定してください。
 

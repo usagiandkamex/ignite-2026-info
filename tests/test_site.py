@@ -271,6 +271,48 @@ class Page(HTMLParser):
             self.local_links.append(url)
 
 
+class RecordingSourceTests(unittest.TestCase):
+    def test_recording_source_must_reference_its_own_public_offering(self):
+        catalog = snapshot([
+            catalog_row("1-public"), catalog_row("1-unlisted", block_video=True),
+            catalog_row("2-public"), catalog_row("3-restricted", scope=["invite"]),
+        ], "2026-11-27")
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "recording-sources.json"
+            with patch("site_data.RECORDING_SOURCES", path):
+                for code, offering in [
+                    ("BRK1", "1-unlisted"), ("BRK1", "2-public"),
+                    ("BRK3", "3-restricted"), ("BRK4", "4-removed"),
+                ]:
+                    with self.subTest(code=code, offering=offering):
+                        path.write_text(json.dumps({
+                            "schemaVersion": 1, "checkedOn": "2026-11-27",
+                            "matches": {code: {
+                                "offeringId": offering, "captionLanguages": ["en"], "chapterSeconds": [],
+                            }},
+                        }), encoding="utf-8")
+                        with self.assertRaisesRegex(ValueError, f"{code}: invalid public recording source"):
+                            load_recording_sources(catalog)
+
+    def test_partial_recording_sources_still_validate_metadata(self):
+        catalog = snapshot([catalog_row("1-public"), catalog_row("2-public")], "2026-11-27")
+        entry = {"offeringId": "1-public", "captionLanguages": ["en"], "chapterSeconds": [0]}
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "recording-sources.json"
+            with patch("site_data.RECORDING_SOURCES", path):
+                for matches, error in [
+                    ([], "expected session map"),
+                    ({"BRK1": {**entry, "captionLanguages": ["en", "en"]}}, "caption languages"),
+                    ({"BRK1": {**entry, "chapterSeconds": [60, 30]}}, "invalid chapter timestamps"),
+                ]:
+                    with self.subTest(matches=matches):
+                        path.write_text(json.dumps({
+                            "schemaVersion": 1, "checkedOn": "2026-11-27", "matches": matches,
+                        }), encoding="utf-8")
+                        with self.assertRaisesRegex(ValueError, error):
+                            load_recording_sources(catalog)
+
+
 class BuildTests(unittest.TestCase):
     def test_jst_shows_a_new_date_after_midnight(self):
         times = time_range("2026-11-17T14:30:00Z", "2026-11-17T15:30:00Z")
@@ -310,6 +352,26 @@ class BuildTests(unittest.TestCase):
         html = detail_page(session, None, None, [], [], None)
         self.assertIn("公式プロフィールより：Copilot &lt;開発&gt;", html)
         self.assertNotIn("公式プロフィールより：Copilot <開発>", html)
+
+    def test_new_on_demand_session_without_verified_recording_source_builds(self):
+        event, catalog, updates, notes = load()
+        row = {**catalog_row("999999-test"), "sessionCode": "LIVE9999"}
+        new_session, = snapshot([row], catalog["checkedOn"])["sessions"]
+        catalog["sessions"].append(new_session)
+        catalog["counts"] = import_sessions.summarize(catalog["sessions"])
+        speakers = json.loads((DATA / "session-speakers.json").read_text(encoding="utf-8"))
+        speakers["sessions"]["LIVE9999"] = {"speakers": [], "unresolvedSpeakers": 0}
+        with TemporaryDirectory() as temp:
+            speaker_path = Path(temp) / "session-speakers.json"
+            speaker_path.write_text(json.dumps(speakers), encoding="utf-8")
+            out = Path(temp) / "site"
+            with (patch("build.load", return_value=(event, catalog, updates, notes)),
+                  patch("site_data.SESSION_SPEAKERS", speaker_path)):
+                build(out)
+            detail = json.loads((out / "data/sessions/LIVE9999.json").read_text(encoding="utf-8"))
+            self.assertTrue(detail["session"]["offerings"][0]["hasOnDemand"])
+            self.assertIsNone(detail["recordingSource"])
+            self.assertEqual(detail["recordingReview"], {"status": "pending", "note": None})
 
     def test_site_matches_data_and_relative_links_resolve(self):
         _, catalog, updates, notes = load()
