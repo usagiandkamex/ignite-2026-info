@@ -36,7 +36,7 @@ pre-agent-steps:
   - name: Refresh official feeds
     id: refresh-feeds
     run: |
-      for importer in tools/import_sessions.py tools/import_azure_updates.py; do
+      for importer in tools/import_azure_updates.py tools/import_sessions.py; do
         for attempt in 1 2 3; do
           if python "$importer"; then
             break
