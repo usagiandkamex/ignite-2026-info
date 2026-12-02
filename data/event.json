@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-03",
   "name": "Microsoft Ignite 2026",
   "startDate": "2026-11-17",
   "endDate": "2026-11-20",
@@ -12,7 +12,7 @@
       "sessionCode": "KEY01",
       "title": "開幕キーノート",
       "startUtc": "2026-11-17T18:00:00Z",
-      "endUtc": "2026-11-17T20:00:00Z",
+      "endUtc": "2026-11-17T20:30:00Z",
       "summary": "Satya Nadella と Judson Althoff が、Copilot Workspaces や Autopilot、組織の業務コンテキストをエージェントに届ける Microsoft IQ、Foundry のモデル、Agent 365 による運用管理を紹介しました。Azure の基盤や、Microsoft Perception によるセキュリティ運用も取り上げました。",
       "sourceUrl": "https://ignite.microsoft.com/en-US/sessions/1787856726055001EpP1-1789751960282001d6eI",
       "replayUrl": "https://www.youtube.com/watch?v=ZR4v1c4CClc"

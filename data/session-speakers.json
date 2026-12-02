@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-29",
+  "checkedOn": "2026-12-03",
   "sourceUrl": "https://ignite.microsoft.com/api/speaker/all/en-US",
   "sessions": {
     "KEY01": {
@@ -11573,6 +11573,25 @@
       ],
       "unresolvedSpeakers": 0
     },
+    "LIVE119": {
+      "speakers": [
+        {
+          "id": "177730559163ignite27-1789167660514001IXgI",
+          "name": "Naseem Tuffaha",
+          "jobTitle": "Corporate Vice President, Customer Value Creation",
+          "company": "Microsoft Security",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1789167660514001IXgI"
+        },
+        {
+          "id": "177730559163ignite27-1793629552788001AJbG",
+          "name": "Maryann Okonkwo",
+          "jobTitle": "Product Marketing Manager",
+          "company": "Microsoft",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1793629552788001AJbG"
+        }
+      ],
+      "unresolvedSpeakers": 0
+    },
     "LIVE122": {
       "speakers": [
         {
@@ -12558,20 +12577,6 @@
           "jobTitle": "CVP Engineering",
           "company": "Microsoft Coproration",
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1770405859973001wvWK"
-        },
-        {
-          "id": "177730559163ignite27-1789169489814001Kays",
-          "name": "Ravi Rao",
-          "jobTitle": "Product Manager",
-          "company": "Microsoft",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1789169489814001Kays"
-        },
-        {
-          "id": "177730559163ignite27-1790375907730001jXdt",
-          "name": "Shawn Bass",
-          "jobTitle": "SVP & GM, Citrix DaaS",
-          "company": "Citrix",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790375907730001jXdt"
         },
         {
           "id": "177730559163ignite27-1790629716132001BO3s",
@@ -23251,11 +23256,11 @@
     "LIVESP162": {
       "speakers": [
         {
-          "id": "177730559163ignite27-1791405507519001gigz",
-          "name": "Brenda Brown",
-          "jobTitle": "CMO",
+          "id": "177730559163ignite27-1790185373148001aATW",
+          "name": "Sanjay Jethva",
+          "jobTitle": "VP AI Product Marketing",
           "company": "SAP",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1791405507519001gigz"
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790185373148001aATW"
         }
       ],
       "unresolvedSpeakers": 0
@@ -23400,10 +23405,6 @@
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1789390428136001xGYE"
         }
       ],
-      "unresolvedSpeakers": 0
-    },
-    "LIVESP157": {
-      "speakers": [],
       "unresolvedSpeakers": 0
     },
     "ODSP2110": {
@@ -23590,6 +23591,10 @@
       "unresolvedSpeakers": 0
     },
     "ODSP2131": {
+      "speakers": [],
+      "unresolvedSpeakers": 0
+    },
+    "LIVESP157": {
       "speakers": [],
       "unresolvedSpeakers": 0
     },
@@ -24270,11 +24275,11 @@
     "LIVESP191": {
       "speakers": [
         {
-          "id": "177730559163ignite27-1790617885939001MA8l",
-          "name": "John Acunto",
-          "jobTitle": "CEO",
-          "company": "Napster Corp.",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790617885939001MA8l"
+          "id": "177730559163ignite27-1776448795539001JeI6",
+          "name": "Edo Segal",
+          "jobTitle": "CTO",
+          "company": "Napster",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1776448795539001JeI6"
         }
       ],
       "unresolvedSpeakers": 0
@@ -24388,10 +24393,6 @@
       "speakers": [],
       "unresolvedSpeakers": 0
     },
-    "LAB671D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
     "LAB664D": {
       "speakers": [],
       "unresolvedSpeakers": 0
@@ -24401,10 +24402,6 @@
       "unresolvedSpeakers": 0
     },
     "LAB711D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB730D": {
       "speakers": [],
       "unresolvedSpeakers": 0
     },
@@ -24448,19 +24445,11 @@
       "speakers": [],
       "unresolvedSpeakers": 0
     },
-    "LAB668D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
     "LAB722D": {
       "speakers": [],
       "unresolvedSpeakers": 0
     },
     "LAB684D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB665D": {
       "speakers": [],
       "unresolvedSpeakers": 0
     },

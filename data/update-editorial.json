@@ -155,7 +155,6 @@
     "az-581214":"Azure Workload Center と Azure Copilot Run Oracle Agent で、Azure 上の Oracle ワークロードを対象に健全性や構成の違いを調べられます。",
     "az-581303":"Azure AI Search と Foundry IQ が、対応する Azure Storage の権限を検索結果に適用できます。",
     "az-581308":"第 6 世代 AMD EPYC 搭載の Azure VM に、汎用とメモリ最適化の選択肢を追加します。",
-    "az-581313":"Foundry のホスト型エージェントに A2A リクエストを変換せず転送でき、既存の通信方式を保ったまま配置できます。",
     "az-581318":"Azure Developer CLI の拡張で文書を分析し、抽出結果を Markdown や JSON に保存できます。",
     "az-581323":"Foundry のリソースやプロジェクトに支出・トークンの予算を設定し、しきい値に達したときに通知したり新規リクエストを止めたりできます。",
     "az-581333":"Foundry IQ のナレッジ ソースが、非構造化コンテンツから実体と関係を取り出し、複数段階の質問に使えるようにします。",
