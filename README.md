@@ -70,7 +70,7 @@ GitHub Agentic Workflows の [`daily-information-update.md`](.github/workflows/d
 
 Actions タブの **Ignite 2026 情報の日次更新** から main を選択して手動実行できます。自動マージはこの実行で作成した同一リポジトリの PR に限り、データ以外の変更、検証失敗、main や PR の更新、保護不足、30 分以内の CI 未完了などの場合は停止します。保護や承認の未充足、競合、トークン期限切れも Actions ログを確認し、必要に応じて PR を確認・修正してください。再実行時に既存 PR があれば自動マージ対象にしません。マージ後は既存の Pages ワークフローが公開します。AI による更新内容が自動公開されるため、PR と出典を定期的に確認し、誤りは PR の revert で戻してください。
 
-ワークフローを変更するときは [gh-aw CLI](https://github.github.com/gh-aw/setup/quick-start/) v1.2.2 を使い、`gh aw compile daily-information-update --action-mode action --action-tag 53d0749e19424a918acd82b4d140264ce48f2f14` で `.lock.yml` を再生成して両方をコミットします。
+ワークフローを変更するときは [gh-aw CLI](https://github.github.com/gh-aw/setup/quick-start/) v1.2.2 を使い、`gh aw compile daily-information-update --action-mode action --action-tag 53d0749e19424a918acd82b4d140264ce48f2f14` で `.lock.yml` を再生成します。ワークフローのソースと `.lock.yml` に加え、アクションの固定 SHA を記録する [`.github/aw/actions-lock.json`](.github/aw/actions-lock.json) の差分もコミットします。
 
 ### 録画要約を追加する
 
