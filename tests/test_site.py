@@ -418,8 +418,14 @@ class BuildTests(unittest.TestCase):
             self.assertIn("公式プロフィールより：",
                           detail_files[speaker_session["code"]].read_text(encoding="utf-8"))
             self.assertFalse((out / "data" / "session-notes.json").exists())
-            self.assertEqual(pages["sessions.html"].result_ids,
-                             ["session-" + s["code"] for s in catalog["sessions"]])
+            expected_kind_order = (
+                "Keynote", "Innovation Session", "Breakout", "Theater", "Lightning Talk",
+                "Table Talk", "Broadcast Stage", "Pre-recorded", "Digital Lab", "Lab",
+            )
+            self.assertEqual(pages["sessions.html"].result_ids, [
+                "session-" + s["code"] for kind in expected_kind_order
+                for s in catalog["sessions"] if s["type"] == kind
+            ])
             self.assertEqual(pages["updates.html"].result_ids,
                              [a["id"] for a in [*updates["announcements"], *azure["items"]]])
             self.assertIn("KEY01", pages["index.html"].ids)

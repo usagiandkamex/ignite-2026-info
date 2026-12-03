@@ -268,6 +268,8 @@ def catalog_entry(s, note, video):
 
 def sessions_page(catalog, notes, videos):
     counts = catalog["counts"]
+    type_order = {kind: index for index, kind in enumerate(SESSION_TYPES)}
+    sessions = sorted(catalog["sessions"], key=lambda s: type_order[s["type"]])
     lead = (f"公式カタログの公開 {counts['sessions']:,} セッション・{counts['offerings']:,} 開催枠。"
             f"うちオンデマンドは {counts['onDemandSessions']:,} セッション・{counts['onDemandOfferings']:,} 枠です。")
     filters = filter_panel(select("kind", "セッション種別", SESSION_TYPES),
@@ -288,7 +290,7 @@ def sessions_page(catalog, notes, videos):
   · {link(catalog["onDemandCatalogUrl"], "公式オンデマンド一覧")} · {link("data/sessions.json", "カタログ JSON")}</p>
 </div>
 {filters}
-<div class="results">{"".join(catalog_entry(s, notes.get(s["id"]), videos.get(s["code"])) for s in catalog["sessions"])}</div>"""
+<div class="results">{"".join(catalog_entry(s, notes.get(s["id"]), videos.get(s["code"])) for s in sessions)}</div>"""
     return site_page("sessions.html", lead, body, filters=True)
 
 
