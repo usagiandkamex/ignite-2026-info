@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-05",
   "sourceUrl": "https://ignite.microsoft.com/api/speaker/all/en-US",
   "sessions": {
     "KEY01": {
@@ -24414,10 +24414,6 @@
       "unresolvedSpeakers": 0
     },
     "LAB652D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB741D": {
       "speakers": [],
       "unresolvedSpeakers": 0
     },
