@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-07",
   "matches": {
     "BRK101": {"offeringId": "1788461926909001vwSD-1789751868999001dl4i", "captionLanguages": ["en"], "chapterSeconds": [156, 180, 296, 496, 720, 880, 1044, 1097, 1354, 2118]},
     "BRK201": {"offeringId": "1787856603496001EOOR-1791588069487001CY09", "captionLanguages": ["en", "ja"], "chapterSeconds": [0, 29, 61, 102, 163, 219, 307, 497, 841, 1100]},
@@ -386,7 +386,6 @@
     "BRKSP624": {"offeringId": "1787854984695001tmoB-1791588312346001C8uW", "captionLanguages": ["en", "ja"], "chapterSeconds": [9, 48, 126, 224, 337, 469, 662, 942, 1290, 2220]},
     "BRKSP625": {"offeringId": "1787854984905001twyj-1791588326258001CW3l", "captionLanguages": ["en", "ja"], "chapterSeconds": [10, 37, 182, 241, 316, 411, 599, 982, 1156, 1431]},
     "BRKSP626": {"offeringId": "1787854985119001tn8f-1791588326483001Cne4", "captionLanguages": ["en", "ja"], "chapterSeconds": [2, 96, 189, 313, 462, 626, 828, 1042, 1130, 1400]},
-    "BRKSP627": {"offeringId": "1787854985324001tRId-1791588326705001CjqG", "captionLanguages": ["en", "ja"], "chapterSeconds": [1, 49, 245, 324, 488, 561, 744, 973, 1178, 1461]},
     "BRKSP628": {"offeringId": "1787854985556001tkkD-1791588326929001C5Lf", "captionLanguages": ["en", "ja"], "chapterSeconds": [5, 69, 127, 255, 336, 422, 490, 620, 1064, 1564]},
     "BRKSP629": {"offeringId": "1787854985772001tuQE-1791588339665001Ckaa", "captionLanguages": ["en", "ja"], "chapterSeconds": [0, 99, 312, 448, 566, 797, 1094, 1204, 1468, 1641]},
     "BRKSP630": {"offeringId": "1787854985876001tT18-1791588339892001ChGq", "captionLanguages": ["en", "ja"], "chapterSeconds": [5, 58, 306, 450, 658, 937, 992, 1089, 1219, 1519]},
