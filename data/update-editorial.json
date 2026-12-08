@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-08",
   "articles": {
     "bon-442": [{"label":"Azure Chaos Studio のワークスペースと AKS 拡張","url":"https://techcommunity.microsoft.com/blog/reliability-and-resiliency-in-azure/introducing-the-next-chapter-of-azure-chaos-studio/4574151"}],
     "bon-444": [{"label":"Azure Cobalt 200 VM の設計と実ワークロード","url":"https://azure.microsoft.com/en-us/blog/azure-cobalt-200-vms-now-available-proven-on-real-workloads-and-built-for-the-agentic-era/"}],
@@ -100,6 +100,7 @@
     "az-578242":"Azure Arc 対応の Kubernetes に DocumentDB を配置し、オンプレミスやマルチクラウドの環境で運用できます。",
     "az-578255":"Azure Local 上で MongoDB 互換の文書データベースを運用し、アプリとデータを近くに配置できます。",
     "az-578262":"DocumentDB のクラスター全体だけでなく、データベースやコレクションごとにデータアクセスを制御できます。",
+    "az-578291":"Azure HorizonDB のリソースを、Terraform の Azure プロバイダーで宣言的に作成・管理し、既存リソースの取り込みも行えます。",
     "az-578314":"Azure HorizonDB の提供地域を拡大し、アプリケーションや利用者に近いリージョンから選びやすくします。",
     "az-578439":"Azure Cosmos DB のリソース操作、データの照会、設定の確認を CLI で行うシェルです。ターミナル、VS Code、Azure portal から利用できます。",
     "az-578465":"Azure SQL Managed Instance の更新として、次世代 General Purpose 階層でトランザクション ログの処理量を引き上げます。",
