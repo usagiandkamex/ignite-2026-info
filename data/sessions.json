@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-07",
+  "checkedOn": "2026-12-08",
   "catalogUrl": "https://ignite.microsoft.com/en-US/sessions",
   "onDemandCatalogUrl": "https://ignite.microsoft.com/en-US/sessions?filter=&onDemand=1",
   "sourceDataUrl": "https://ignite.microsoft.com/api/session/all/en-US",
