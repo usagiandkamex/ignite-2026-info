@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-05",
+  "checkedOn": "2026-12-12",
   "sourceUrl": "https://ignite.microsoft.com/api/speaker/all/en-US",
   "sessions": {
     "KEY01": {
@@ -17278,6 +17278,25 @@
           "jobTitle": "Senior Product Manager",
           "company": "Microsoft",
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1775680462732001hcRT"
+        }
+      ],
+      "unresolvedSpeakers": 0
+    },
+    "LTG1228": {
+      "speakers": [
+        {
+          "id": "177730559163ignite27-1790626648524001lNQv",
+          "name": "John Nix",
+          "jobTitle": "Principal Product Manager",
+          "company": "Microsoft",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790626648524001lNQv"
+        },
+        {
+          "id": "177730559163ignite27-1791338487046001yKEC",
+          "name": "Henrique Oliveira",
+          "jobTitle": "Sr Product Manager",
+          "company": "Microsoft",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1791338487046001yKEC"
         }
       ],
       "unresolvedSpeakers": 0
