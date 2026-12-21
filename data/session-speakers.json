@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-16",
+  "checkedOn": "2026-12-21",
   "sourceUrl": "https://ignite.microsoft.com/api/speaker/all/en-US",
   "sessions": {
     "KEY01": {
@@ -5508,25 +5508,6 @@
           "jobTitle": "Principal Product Manager",
           "company": "Microsoft",
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1791688589472001Pw0L"
-        }
-      ],
-      "unresolvedSpeakers": 0
-    },
-    "BRK101": {
-      "speakers": [
-        {
-          "id": "177730559163ignite27-1756137685990001TOMU",
-          "name": "Rick Claus",
-          "jobTitle": "Principal Cloud Advocate Team Lead",
-          "company": "Microsoft",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1756137685990001TOMU"
-        },
-        {
-          "id": "177730559163ignite27-1772472464214001b41h",
-          "name": "Sonia Cuff",
-          "jobTitle": "Principal Cloud Advocate Lead",
-          "company": "Microsoft",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1772472464214001b41h"
         }
       ],
       "unresolvedSpeakers": 0
@@ -23716,6 +23697,25 @@
           "jobTitle": "VP, Product Marketing",
           "company": "Intermedia",
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790194264815001h2qo"
+        }
+      ],
+      "unresolvedSpeakers": 0
+    },
+    "BRK101": {
+      "speakers": [
+        {
+          "id": "177730559163ignite27-1756137685990001TOMU",
+          "name": "Rick Claus",
+          "jobTitle": "Principal Cloud Advocate Team Lead",
+          "company": "Microsoft",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1756137685990001TOMU"
+        },
+        {
+          "id": "177730559163ignite27-1772472464214001b41h",
+          "name": "Sonia Cuff",
+          "jobTitle": "Principal Cloud Advocate Lead",
+          "company": "Microsoft",
+          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1772472464214001b41h"
         }
       ],
       "unresolvedSpeakers": 0
