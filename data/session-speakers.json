@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-24",
   "sourceUrl": "https://ignite.microsoft.com/api/speaker/all/en-US",
   "sessions": {
     "KEY01": {
@@ -22886,13 +22886,6 @@
     "LIVESP166": {
       "speakers": [
         {
-          "id": "177730559163ignite27-1790613660598001Z5Qu",
-          "name": "Rakesh Kumar Kumar",
-          "jobTitle": "President and Business Group Head",
-          "company": "TCS",
-          "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790613660598001Z5Qu"
-        },
-        {
           "id": "177730559163ignite27-1790613938724001fyhh",
           "name": "BABU UNNIKRISHNAN Unnikrishnan",
           "jobTitle": "Chief Technology Officer, BFSI",
@@ -22900,7 +22893,7 @@
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1790613938724001fyhh"
         }
       ],
-      "unresolvedSpeakers": 0
+      "unresolvedSpeakers": 1
     },
     "ODSP2172": {
       "speakers": [
@@ -24391,90 +24384,6 @@
           "sourceUrl": "https://ignite.microsoft.com/en-US/speakers/177730559163ignite27-1778579759816001NhVB"
         }
       ],
-      "unresolvedSpeakers": 0
-    },
-    "LAB700D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB680D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB692D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB664D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB691D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB711D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB663D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB740D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB652D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB724D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB672D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB721D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB720D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB725D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB661D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB722D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB684D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB690D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB712D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB655D": {
-      "speakers": [],
-      "unresolvedSpeakers": 0
-    },
-    "LAB673D": {
-      "speakers": [],
       "unresolvedSpeakers": 0
     }
   }
