@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-25",
   "channelUrl": "https://www.youtube.com/@events_msft/playlists",
   "playlists": [
     "https://www.youtube.com/playlist?list=PLBfgIa8fyCFk",
@@ -699,6 +699,24 @@
     "BRK404": "https://www.youtube.com/watch?v=Deb-12mZQD0",
     "BRK405": "https://www.youtube.com/watch?v=C39DKJ6ybgk",
     "BRKSP611": "https://www.youtube.com/watch?v=Gscm0z04lJM",
-    "THR927": "https://www.youtube.com/watch?v=Bi8ES9r0TrI"
+    "THR927": "https://www.youtube.com/watch?v=Bi8ES9r0TrI",
+    "BRK262": "https://www.youtube.com/watch?v=gqNXzA5_p4U",
+    "BRK380": "https://www.youtube.com/watch?v=ITD5NpL2qXg",
+    "BRK497": "https://www.youtube.com/watch?v=GrlnhfdPdJs",
+    "LIVE18": "https://www.youtube.com/watch?v=nFz_sCLgR3w",
+    "LIVE76": "https://www.youtube.com/watch?v=29yo9VbNZ-o",
+    "LIVE91": "https://www.youtube.com/watch?v=oWOS5S6wrSA",
+    "LIVE140": "https://www.youtube.com/watch?v=OH_Ttb6ukrY",
+    "LIVE142": "https://www.youtube.com/watch?v=6orePzxPwL0",
+    "LIVE198": "https://www.youtube.com/watch?v=TjTYQFRSmOI",
+    "THR856": "https://www.youtube.com/watch?v=g-YBXLBGW8k",
+    "THR868": "https://www.youtube.com/watch?v=LX2L6ZE22EY",
+    "THR887": "https://www.youtube.com/watch?v=mmek56xgkfM",
+    "THR917": "https://www.youtube.com/watch?v=YTqFkv9tUXs",
+    "THR919": "https://www.youtube.com/watch?v=BsniEnEY6oY",
+    "THR991": "https://www.youtube.com/watch?v=9Jp_JT7kFXk",
+    "THR1040": "https://www.youtube.com/watch?v=J9Cl93khf-c",
+    "THR1047": "https://www.youtube.com/watch?v=_qtd3dZ357s",
+    "THRSP1104": "https://www.youtube.com/watch?v=jQV0cJ4yNmU"
   }
 }
