@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-12-28",
+  "checkedOn": "2026-12-31",
   "channelUrl": "https://www.youtube.com/@events_msft/playlists",
   "playlists": [
     "https://www.youtube.com/playlist?list=PLBfgIa8fyCFk",
@@ -779,6 +779,9 @@
     "THR991": "https://www.youtube.com/watch?v=9Jp_JT7kFXk",
     "THR1040": "https://www.youtube.com/watch?v=J9Cl93khf-c",
     "THR1047": "https://www.youtube.com/watch?v=_qtd3dZ357s",
-    "THRSP1104": "https://www.youtube.com/watch?v=jQV0cJ4yNmU"
+    "THRSP1104": "https://www.youtube.com/watch?v=jQV0cJ4yNmU",
+    "LTG1292": "https://www.youtube.com/watch?v=LUVOaJZ1AWU",
+    "THRSP1080": "https://www.youtube.com/watch?v=8kEHaRr3aKc",
+    "THRSP1095": "https://www.youtube.com/watch?v=TadqhfEc1PQ"
   }
 }
